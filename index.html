@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101722">
+  <link rel="icon" href="data:,">
+  <title>LogStream 50K (Lite)</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="generator.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand"><span class="logo" aria-hidden="true">&gt;_</span><div><h1>LogStream <span>50K</span> <small>Lite</small></h1><p>High-Performance Live Log Inspector</p></div></div>
+      <span class="live" id="liveStatus" role="status"><i></i> <span id="streamLabel">Live stream</span></span>
+    </header>
+
+    <section class="stats" aria-label="Log statistics">
+      <div><span>Total Logs</span><strong id="totalCount">0</strong></div>
+      <div><span>Filtered Logs</span><strong id="filteredCount">0</strong></div>
+      <div><span>Active DOM Nodes</span><strong id="nodeCount">0</strong><small> / 60</small></div>
+    </section>
+
+    <section class="viewer" aria-label="Log inspector">
+      <div class="toolbar">
+        <label class="search" for="search"><span>Search messages</span><input id="search" type="search" placeholder="Search logs…" maxlength="200" autocomplete="off"></label>
+        <fieldset class="levels"><legend>Log levels</legend>
+          <div class="level-buttons">
+            <button type="button" data-level="ALL" aria-pressed="true">All</button>
+            <button type="button" data-level="INFO" aria-pressed="false">INFO</button>
+            <button type="button" data-level="WARN" aria-pressed="false">WARN</button>
+            <button type="button" data-level="ERROR" aria-pressed="false">ERROR</button>
+            <button type="button" data-level="DEBUG" aria-pressed="false">DEBUG</button>
+          </div>
+        </fieldset>
+        <button id="pause" class="pause" type="button">Pause Stream</button>
+      </div>
+      <div class="terminal-head"><strong>Live logs</strong><span id="followStatus">Auto-scroll on</span></div>
+      <div id="viewport" class="viewport" tabindex="0" role="region" aria-label="Scrollable log entries">
+        <div id="spacer" class="spacer"><div id="rows" class="rows"></div></div>
+      </div>
+      <footer class="terminal-footer">
+        <div class="matches"><button id="previous" type="button" disabled>Previous Match</button><button id="next" type="button" disabled>Next Match</button><span id="matchCount" role="status">0 matches</span></div>
+        <button id="latest" type="button" hidden>Jump to Latest</button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
